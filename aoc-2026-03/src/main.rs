@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 use std::io::BufRead;
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct Point {
@@ -20,12 +21,12 @@ fn main() {
     }
 
     // print the grid for verification
-    let mut points: Vec<Point> = Vec::new();
+    let mut points: HashSet<Point> = HashSet::new();
     for (y, row) in grid.iter().enumerate() {
         for (x, &ch) in row.iter().enumerate() {
             print!("{}", ch);
             if ch == '1' {
-                points.push(Point {x, y});
+                points.insert(Point {x, y});
             }
         }
         println!();
